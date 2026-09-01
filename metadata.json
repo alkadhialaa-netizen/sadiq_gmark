@@ -1,0 +1,10 @@
+{
+  "name": "Remix نظام ترقيم وتسجيل المركبات",
+  "description": "نظام ترقيم وتسجيل المركبات وإصدار استمارات الترقيم واللوحات الرسمية بصيغة A4 القابلة للطباعة والتصدير كـ PDF وصورة عالية الدقة.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
