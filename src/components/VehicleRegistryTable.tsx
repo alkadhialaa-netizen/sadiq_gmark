@@ -40,7 +40,16 @@ export const VehicleRegistryTable: React.FC<VehicleRegistryTableProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const filteredRecords = records.filter((rec) => {
-    const matchesCategory = selectedCategory === 'all' || rec.plateCategory === selectedCategory;
+    const isCommercial = rec.plateCategory === 'commercial' || rec.plateLetter === 'نقل' || (rec.plateCategory as string) === 'نقل';
+    const isPrivate = rec.plateCategory === 'private' || rec.plateLetter === 'خصوصي';
+
+    let matchesCategory = true;
+    if (selectedCategory === 'private') {
+      matchesCategory = isPrivate;
+    } else if (selectedCategory === 'commercial') {
+      matchesCategory = isCommercial;
+    }
+
     const term = searchTerm.toLowerCase().trim();
     if (!term) return matchesCategory;
 
@@ -92,13 +101,9 @@ export const VehicleRegistryTable: React.FC<VehicleRegistryTableProps> = ({
             onChange={(e) => setSelectedCategory(e.target.value)}
             className="text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
-            <option value="all">جميع الأصناف</option>
+            <option value="all">كافة الأصناف</option>
             <option value="private">خصوصي</option>
-            <option value="taxi">أجرة</option>
-            <option value="commercial">نقل عام</option>
-            <option value="government">حكومي</option>
-            <option value="temporary">فحص مؤقت</option>
-            <option value="motorcycle">دراجات</option>
+            <option value="commercial">نقل</option>
           </select>
 
           <button

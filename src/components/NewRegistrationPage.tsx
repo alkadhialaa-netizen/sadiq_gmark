@@ -433,73 +433,51 @@ export const NewRegistrationPage: React.FC<NewRegistrationPageProps> = ({
                 <label className="block text-xs font-black text-slate-700 mb-2">
                   نوع الترقيم الجمركي (لون الاستمارة وشكل اللوحة):
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {/* Private (Blue) */}
                   <button
                     type="button"
-                    onClick={() => updateField('plateCategory', 'private')}
-                    className={`flex flex-col items-center justify-center p-3.5 rounded-xl border-2 transition cursor-pointer ${
-                      currentData.plateCategory === 'private'
+                    onClick={() => {
+                      updateField('plateCategory', 'private');
+                      if (!currentData.plateLetter || currentData.plateLetter === 'نقل' || currentData.plateLetter === 'أجرة' || currentData.plateLetter === 'حكومي') {
+                        updateField('plateLetter', 'خصوصي');
+                      }
+                    }}
+                    className={`flex items-center gap-3 p-3.5 rounded-xl border-2 transition cursor-pointer text-right ${
+                      currentData.plateCategory === 'private' || currentData.plateLetter === 'خصوصي'
                         ? 'border-blue-600 bg-blue-50/80 text-blue-900 shadow-xs'
                         : 'border-slate-200 hover:border-slate-300 text-slate-700 bg-white'
                     }`}
                   >
-                    <div className="w-8 h-4 bg-blue-600 rounded-xs mb-1.5 shadow-xs flex items-center justify-center text-[7px] text-white font-bold">
+                    <div className="w-10 h-6 bg-blue-600 rounded-md shadow-xs flex items-center justify-center text-[9px] text-white font-bold">
                       خصوصي
                     </div>
-                    <span className="text-xs font-bold">خصوصي</span>
-                    <span className="text-[10px] text-blue-600 font-medium">استمارة زرقاء</span>
+                    <div>
+                      <div className="text-xs font-black text-blue-950">🔵 خصوصي</div>
+                      <span className="text-[10px] text-blue-600 font-semibold">استمارة زرقاء • لوحة خصوصي</span>
+                    </div>
                   </button>
 
                   {/* Commercial / Transport (Red) */}
                   <button
                     type="button"
-                    onClick={() => updateField('plateCategory', 'commercial')}
-                    className={`flex flex-col items-center justify-center p-3.5 rounded-xl border-2 transition cursor-pointer ${
-                      currentData.plateCategory === 'commercial'
+                    onClick={() => {
+                      updateField('plateCategory', 'commercial');
+                      updateField('plateLetter', 'نقل');
+                    }}
+                    className={`flex items-center gap-3 p-3.5 rounded-xl border-2 transition cursor-pointer text-right ${
+                      currentData.plateCategory === 'commercial' || currentData.plateLetter === 'نقل'
                         ? 'border-red-600 bg-red-50/80 text-red-900 shadow-xs'
                         : 'border-slate-200 hover:border-slate-300 text-slate-700 bg-white'
                     }`}
                   >
-                    <div className="w-8 h-4 bg-red-600 rounded-xs mb-1.5 shadow-xs flex items-center justify-center text-[7px] text-white font-bold">
+                    <div className="w-10 h-6 bg-red-600 rounded-md shadow-xs flex items-center justify-center text-[9px] text-white font-bold">
                       نقل
                     </div>
-                    <span className="text-xs font-bold">نقل</span>
-                    <span className="text-[10px] text-red-600 font-medium">استمارة حمراء</span>
-                  </button>
-
-                  {/* Taxi (Orange/Yellow) */}
-                  <button
-                    type="button"
-                    onClick={() => updateField('plateCategory', 'taxi')}
-                    className={`flex flex-col items-center justify-center p-3.5 rounded-xl border-2 transition cursor-pointer ${
-                      currentData.plateCategory === 'taxi'
-                        ? 'border-amber-500 bg-amber-50/80 text-amber-900 shadow-xs'
-                        : 'border-slate-200 hover:border-slate-300 text-slate-700 bg-white'
-                    }`}
-                  >
-                    <div className="w-8 h-4 bg-amber-500 rounded-xs mb-1.5 shadow-xs flex items-center justify-center text-[7px] text-white font-bold">
-                      أجرة
+                    <div>
+                      <div className="text-xs font-black text-red-950">🔴 نقل</div>
+                      <span className="text-[10px] text-red-600 font-semibold">استمارة حمراء • لوحة نقل</span>
                     </div>
-                    <span className="text-xs font-bold">أجرة</span>
-                    <span className="text-[10px] text-amber-600 font-medium">استمارة برتقالية</span>
-                  </button>
-
-                  {/* Government (White/Black) */}
-                  <button
-                    type="button"
-                    onClick={() => updateField('plateCategory', 'government')}
-                    className={`flex flex-col items-center justify-center p-3.5 rounded-xl border-2 transition cursor-pointer ${
-                      currentData.plateCategory === 'government'
-                        ? 'border-slate-800 bg-slate-100 text-slate-900 shadow-xs'
-                        : 'border-slate-200 hover:border-slate-300 text-slate-700 bg-white'
-                    }`}
-                  >
-                    <div className="w-8 h-4 bg-slate-800 rounded-xs mb-1.5 shadow-xs flex items-center justify-center text-[7px] text-white font-bold">
-                      حكومي
-                    </div>
-                    <span className="text-xs font-bold">حكومي</span>
-                    <span className="text-[10px] text-slate-600 font-medium">استمارة رسمية</span>
                   </button>
                 </div>
               </div>

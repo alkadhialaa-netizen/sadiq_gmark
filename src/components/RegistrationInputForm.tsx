@@ -288,7 +288,7 @@ export const RegistrationInputForm: React.FC<RegistrationInputFormProps> = ({
               onClick={() => loadPreset(preset)}
               className="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 font-semibold text-slate-700 transition border border-slate-200/80 cursor-pointer"
             >
-              {preset.make.split(' ')[0]} {preset.model.split(' ')[0]} ({preset.plateCategory === 'taxi' ? 'أجرة' : 'خصوصي'})
+              {preset.make.split(' ')[0]} {preset.model.split(' ')[0]} ({preset.plateCategory === 'commercial' || preset.plateLetter === 'نقل' ? 'نقل' : 'خصوصي'})
             </button>
           ))}
         </div>
@@ -1538,29 +1538,20 @@ export const RegistrationInputForm: React.FC<RegistrationInputFormProps> = ({
                 صنف / نوع اللوحة <span className="text-rose-500">*</span>
               </label>
               <select
-                value={currentData.plateCategory}
+                value={currentData.plateCategory === 'commercial' ? 'commercial' : 'private'}
                 onChange={(e) => {
                   const val = e.target.value as PlateCategory;
                   updateField('plateCategory', val);
                   if (val === 'commercial') {
                     updateField('plateLetter', 'نقل');
-                  } else if (val === 'private') {
+                  } else {
                     updateField('plateLetter', 'خصوصي');
-                  } else if (val === 'taxi') {
-                    updateField('plateLetter', 'أجرة');
-                  } else if (val === 'government') {
-                    updateField('plateLetter', 'حكومي');
                   }
                 }}
                 className="w-full font-semibold text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
               >
                 <option value="private">خصوصي (أزرق / شخصي)</option>
                 <option value="commercial">نقل (أحمر / نقل وتجاري)</option>
-                <option value="taxi">أجرة (أصفر / تاكسي)</option>
-                <option value="government">حكومي ورسمي (أخضر)</option>
-                <option value="temporary">فحص مؤقت (برتقالي / أصفر)</option>
-                <option value="diplomatic">هيئة دبلوماسية</option>
-                <option value="motorcycle">دراجة نارية</option>
               </select>
             </div>
 
